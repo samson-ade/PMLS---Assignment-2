@@ -76,11 +76,13 @@ A skin clinic conducted a targeted marketing campaign reaching **10,000 customer
 
 The application is implemented in `main.py` using **FastAPI** and is engineered specifically to feed data into **Microsoft Excel Power Query**:
 
-- `GET /` &mdash; Welcome endpoint providing metadata, available routes, and Excel connection guidance.
+- `GET /` &mdash; Serves the interactive **Skin Clinic Campaign Intelligence Visual Dashboard** to web browsers, while returning the JSON API overview to programmatic clients (`curl`, SDKs).
+- `GET /api-info` &mdash; Always returns the machine-readable JSON API directory.
 - `GET /health` &mdash; Healthcheck endpoint returning total records parsed.
-- `GET /campaign-analysis` &mdash; **Primary Endpoint**: Returns semantic HTML with individual `<table>` elements and a consolidated master table. Each table features explicit table IDs (`#gender_table`, `#age_table`, `#purchase_table`, `#product_usage_table`, `#consolidated_table`) and `<caption>` tags, enabling Excel's Web Connector to parse and name each table automatically.
+- `GET /campaign-analysis` &mdash; **Primary Excel Endpoint**: Returns semantic HTML with individual `<table>` elements and a consolidated master table. Each table features explicit table IDs (`#gender_table`, `#age_table`, `#purchase_table`, `#product_usage_table`, `#consolidated_table`) and `<caption>` tags, enabling Excel's Web Connector to parse and name each table automatically.
 - `GET /campaign-analysis?format=json` &mdash; Returns structured JSON data for API clients.
 - `GET /api/campaign-analysis` &mdash; Direct JSON REST endpoint.
+- `GET /api/filter-segment` &mdash; Live multi-dimensional cohort slicing (`gender`, `age_group`, `purchase_last_quarter`, `product_usage`) with conversion rate and lift vs. baseline.
 - `GET /docs` &mdash; Interactive Swagger UI documentation.
 
 ---
